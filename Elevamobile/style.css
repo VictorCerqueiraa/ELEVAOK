@@ -1,0 +1,170 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  background: #0a0a0a;
+  color: white;
+  text-align: center;
+}
+
+/* HEADER */
+.header {
+  padding: 30px 20px;
+}
+
+/* LOGO CENTRAL */
+.logo {
+  width: 180px;
+  max-width: 80%;
+}
+
+/* CONTAINER DOS PLANOS */
+.plans {
+  display: flex;
+  flex-direction: column; /* mobile first */
+  gap: 20px;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  background: linear-gradient(180deg, #555, #777);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  position: relative;
+  transition: transform 0.3s;
+}
+
+/* HOVER */
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* TITULOS */
+.card h2 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+
+/* LISTA */
+.card ul {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.card li {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+/* BOTÃO */
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #18c3c8;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0fa3a7;
+}
+
+/* DESTAQUE */
+.destaque {
+  --border-size: 3px;
+  --border-color: conic-gradient(from 0deg, transparent 20%, #00d2ff, #3a7bd5, transparent 80%);
+  
+  position: relative;
+  background-color: #555; /* Cor interna do card */
+  border-radius: 12px;
+  padding: 20px;
+  color: white;
+  z-index: 0;
+  overflow: hidden; /* Garante que nada saia do card */
+}
+
+/* O elemento que cria a animação */
+.destaque::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 150%; /* Maior que o card para cobrir tudo ao girar */
+  height: 150%;
+  background: var(--border-color);
+  animation: girar 4s linear infinite;
+  transform-origin: center;
+  translate: -50% -50%;
+}
+
+/* O "miolo" do card para esconder o excesso de cor */
+.destaque::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--border-size); /* Controla a espessura da borda */
+  background: #555; /* Mesma cor de fundo do card */
+  border-radius: calc(12px - var(--border-size));
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: gold;
+  color: black;
+  padding: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+}
+.card-img{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.img-card{
+    width: 150px;
+    padding: 20px;
+}
+/* RESPONSIVO TABLET */
+@media (min-width: 768px) {
+  .plans {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .card {
+    width: 300px;
+  }
+}
